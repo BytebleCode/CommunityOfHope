@@ -1,0 +1,353 @@
+/* ========================================
+   Calendar Page Styles
+   ======================================== */
+
+.calendar-page {
+  padding: 7rem 0 4rem;
+}
+
+/* --- Month Navigation --- */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cal-nav__title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--color-primary);
+  min-width: 220px;
+  text-align: center;
+}
+
+.cal-nav__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-white);
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-primary);
+  transition: all var(--transition);
+}
+
+.cal-nav__btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-bg-alt);
+}
+
+/* --- Calendar Grid --- */
+.cal {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.cal__header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.cal__day-name {
+  padding: 0.75rem 0.25rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cal__body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal__cell {
+  min-height: 80px;
+  padding: 0.5rem;
+  border: 1px solid #eee;
+  cursor: default;
+  transition: background var(--transition);
+  position: relative;
+}
+
+.cal__cell:hover {
+  background: var(--color-bg-alt);
+}
+
+.cal__cell--empty {
+  background: #f9f9f7;
+  cursor: default;
+}
+
+.cal__cell--today {
+  background: #e8f0e9;
+}
+
+.cal__cell--has-event {
+  cursor: pointer;
+}
+
+.cal__cell-number {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.cal__cell--today .cal__cell-number {
+  background: var(--color-accent);
+  color: var(--color-white);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal__cell-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal__event-dot {
+  display: block;
+  font-size: 0.7rem;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.cal__event-dot--program {
+  background: #d4edda;
+  color: #155724;
+}
+
+.cal__event-dot--community {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.cal__event-dot--volunteer {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.cal__event-dot--fundraiser {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* --- Event Detail Panel --- */
+.event-panel {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: none;
+  margin-bottom: 2rem;
+}
+
+.event-panel.active {
+  display: block;
+}
+
+.event-panel h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-bg-alt);
+}
+
+.event-card {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-bg-alt);
+}
+
+.event-card:last-child {
+  margin-bottom: 0;
+}
+
+.event-card h4 {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.event-card__time {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.event-card__desc {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.event-card--community {
+  border-left-color: var(--color-cta);
+}
+
+.event-card--volunteer {
+  border-left-color: #17a2b8;
+}
+
+.event-card--fundraiser {
+  border-left-color: #dc3545;
+}
+
+/* --- Upcoming Events --- */
+.upcoming__list {
+  display: grid;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+}
+
+.upcoming__item {
+  display: flex;
+  gap: 1.25rem;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  align-items: flex-start;
+}
+
+.upcoming__date-box {
+  flex-shrink: 0;
+  width: 60px;
+  text-align: center;
+  background: var(--color-accent);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+}
+
+.upcoming__date-box .month {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.upcoming__date-box .day {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.upcoming__details h4 {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+.upcoming__details .time {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.upcoming__details .desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* --- Recurring Schedule --- */
+.recurring__grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.recurring__item {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.recurring__item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.recurring__item ul {
+  list-style: none;
+  padding: 0;
+}
+
+.recurring__item li {
+  padding: 0.35rem 0;
+  font-size: 0.95rem;
+  color: #555;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.recurring__item li:last-child {
+  border-bottom: none;
+}
+
+/* --- Responsive --- */
+@media (min-width: 768px) {
+  .cal__cell {
+    min-height: 100px;
+  }
+
+  .recurring__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .cal__day-name {
+    font-size: 0.7rem;
+    padding: 0.5rem 0.15rem;
+  }
+
+  .cal__cell {
+    min-height: 50px;
+    padding: 0.25rem;
+  }
+
+  .cal__cell-number {
+    font-size: 0.8rem;
+  }
+
+  .cal__event-dot {
+    font-size: 0.55rem;
+    padding: 0 2px;
+  }
+
+  .cal-nav__title {
+    font-size: 1.2rem;
+    min-width: 160px;
+  }
+}
